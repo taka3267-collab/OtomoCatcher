@@ -67,9 +67,17 @@
       margin-top: 12px;
       font-size: 12px;
     }
-    #machine{background:#6427b3;color:white;font-size:13px}
-    #machine:has(option[value="1"]:checked){background:#007477}
-    #machine:has(option[value="2"]:checked){background:#b42160}
+    #machine{background:#562cb3;color:white}
+    #floorTitle{display:none}
+    .lobby #floorTitle{display:block;font-size:17px;margin:12px 0 8px}
+    .lobby nav,.lobby #controls{display:none!important}
+    .lobby nav,.lobby details,.lobby section,.lobby body>small,body.lobby>small,.lobby #plus,.lobby #minus{display:none}
+    .lobby #aisle:not([hidden]){display:flex;gap:6px;margin:10px 0}
+    #aisle{display:none}
+    #aisle button{flex:1;padding:10px 0;background:#6427b3;color:white;border-radius:18px;font-size:15px}
+    #aisle button:nth-child(2){background:#007477}
+    #aisle button:nth-child(3){background:#b42160}
+    #aisle small{color:white;letter-spacing:0;margin-top:3px}
     @media(max-width:365px){nav button,nav select{padding:6px 4px;font-size:11px}}
     #stat {
       font: 12px monospace;
@@ -190,17 +198,15 @@
     dialog button{margin:4px}
     @media(max-width:390px){header small{display:none}header h1{font-size:15px}header button{font-size:11px}}
   </style>
+  <body class="lobby">
   <header>
     <h1>おともキャッチャー<small>みんなのアバターが景品</small></h1>
     <button id="mode">本番</button><button id="daily">今日</button>
     <button id="book">図鑑 0/11</button>
   </header>
+  <div id="floorTitle">ゲームセンターを準備中…</div>
   <nav>
-    <select id="machine" aria-label="筐体を選ぶ">
-      <option value="0">① すみれ</option>
-      <option value="1">② ミント</option>
-      <option value="2">③ ピーチ</option>
-    </select>
+    <button id="machine">台を選ぶ</button>
     <select id="count" aria-label="景品数">
       <option>10体</option>
       <option>20体</option>
@@ -223,7 +229,10 @@
       ><button id="plus" aria-label="拡大">＋</button>
     </div>
   </main>
-  <div style="display:flex;gap:8px;align-items:center;margin-top:5px">
+  <div id="aisle" hidden>
+    <button>すみれ<small></small></button><button>ミント<small></small></button><button>ピーチ<small></small></button>
+  </div>
+  <div id="controls" style="display:flex;gap:8px;align-items:center;margin-top:5px">
     <select id="part" aria-label="アームの種類">
       <option value="standard">標準・2本爪</option>
       <option value="triple">3本爪</option>
@@ -297,5 +306,5 @@
     <button id="flag">通報して非表示</button><button id="claim">権利者申告</button>
     <form method="dialog"><button>とじる</button></form>
   </dialog>
-  <script src="game.js?v=035cf1dd883eb72d"></script>
+  <script src="game.js?v=f89af19c2d1dd217"></script>
 </html>
