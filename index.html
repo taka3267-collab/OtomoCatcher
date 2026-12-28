@@ -81,25 +81,19 @@
       height: 30px;
     }
     footer button {
-      flex: 1;
-      font-size: 21px;
-      color: white;
-      background: #8961ec;
-      box-shadow: 0 6px 0 #613bbb;
-      padding: 15px 2px;
-      margin-bottom: 6px;
+      --base:#6220c6;--shine:#bf99ff;
+      flex:1;height:60px;border-radius:34px;padding:0;margin:3px 4px 8px;
+      color:white;border:2px solid #fff9;
+      background:radial-gradient(ellipse 62% 46% at 50% 12%,#ffffffc9,transparent 88%),
+        linear-gradient(165deg,var(--shine),var(--base) 65%,var(--shine));
+      box-shadow:inset 0 -6px 7px #2b004653,inset 0 2px 4px white,0 4px 0 var(--base),0 5px 0 3px #ebe5ff,0 7px 8px #30165e55;
     }
-    footer button + button {
-      background: #fa638f;
-      box-shadow: 0 6px 0 #cd3c6d;
-    }
-    footer button:disabled {
-      filter: grayscale(0.6);
-      opacity: 0.45;
-    }
-    footer button:active {
-      transform: translateY(4px);
-    }
+    footer button+button{--base:#ce1467;--shine:#ff91c6}
+    footer button svg{width:41px;height:41px;vertical-align:middle;filter:drop-shadow(0 2px 2px #35053166);pointer-events:none}
+    #back svg{transform:rotate(-90deg)}
+    footer button:disabled{filter:saturate(.5) brightness(.83)}
+    footer button:active:not(:disabled),footer button.pressed{transform:translateY(4px);filter:brightness(1.15)}
+    #daily{font-size:11px}
     dialog {
       border: none;
       color: inherit;
@@ -126,13 +120,13 @@
     @keyframes rise {from{opacity:0;transform:translate(-50%,36px)}}
     #collect strong{color:#ffe18a;font-size:17px}
     #collect b{float:right;border-radius:10px;padding:2px 8px;background:#b52b78;font-size:12px}
-    #collect small{display:block;font-size:13px;margin:3px 0}
+    #collect small{display:block;color:white;font-size:13px;margin:3px 0}
     #collect progress{width:100%;height:9px;accent-color:#ff8ecf;display:block}
     main:has(#collect:not([hidden])) .tools{visibility:hidden}
     @media(max-height:630px){#collect{padding:5px 12px;font-size:11px}#collect small{font-size:11px;margin:0}}
     .tools {
       position: absolute;
-      bottom: 6px;
+      top: 6px;
       right: 0;
       display: flex;
       gap: 5px;
@@ -142,7 +136,7 @@
       font-size: 15px;
     }
     #audio {font-size:21px; width:44px; padding:3px; color:white;background:#6839ae}
-    #mixer {position:absolute;bottom:calc(100% + 8px);right:4px;background:#24133df5;color:white;border:1px solid #d5acff;border-radius:16px;padding:14px;width:min(220px,70vw);box-shadow:0 5px 20px #11062277}
+    #mixer {position:absolute;top:calc(100% + 8px);right:4px;background:#24133df5;color:white;border:1px solid #d5acff;border-radius:16px;padding:14px;width:min(220px,70vw);box-shadow:0 5px 20px #11062277}
     #mixer label {display:flex;justify-content:space-between;font-weight:bold}
     #volume {width:100%;height:36px;accent-color:#ff83ca;padding:0;touch-action:none}
     #fx {width:100%;color:#321550;background:#f6eaff}
@@ -262,8 +256,8 @@
   <section>
     <div id="hint" role="status">準備中…</div>
     <footer>
-      <button disabled id="right">① 右へ →</button
-      ><button disabled id="back">② 奥へ ↑</button>
+      <button disabled id="right" aria-label="右へ"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 20H34M22 8L34 20 22 32" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></button
+      ><button disabled id="back" aria-label="奥へ"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 20H34M22 8L34 20 22 32" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </footer>
   </section>
   <small style="margin-top: 14px"
@@ -277,7 +271,7 @@
   <dialog id="missions">
     <h2>きょうのミッション</h2>
     <p id="dailyInfo"></p><p id="mission"></p><p id="mission2"></p>
-    <p>本番は1回1枚。残り0枚なら自動で練習に切り替わります。練習は何回でも無料で、図鑑・経験値・ミッションは本番のみです。</p>
+    <p>3回は報酬の条件です。達成後もコインがあれば何回でも遊べます。本番は1回1枚。残り0枚なら自動で練習に切り替わります。練習は何回でも無料で、図鑑・経験値・ミッションは本番のみです。</p>
     <button id="rights">Muse連携と権利について</button>
     <form method="dialog"><button>とじる</button></form>
   </dialog>
@@ -294,5 +288,5 @@
     <button id="flag">通報して非表示</button><button id="claim">権利者申告</button>
     <form method="dialog"><button>とじる</button></form>
   </dialog>
-  <script src="game.js?v=25adf29d7b726995"></script>
+  <script src="game.js?v=8354141c49c61468"></script>
 </html>
