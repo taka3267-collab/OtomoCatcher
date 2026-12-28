@@ -112,8 +112,6 @@ dialog [method=dialog] button,#close{background:#c33391;min-width:130px}
 .title #cover{display:block;position:fixed;inset:0;z-index:4;background:no-repeat center 58%/cover #110624;overflow:hidden;--top:max(10px,env(safe-area-inset-top));--sz:clamp(48px,min(16vw,9dvh),94px)}
 #cover img{position:absolute;pointer-events:none}
 #art-logo{z-index:1;width:min(87vw,52dvh);left:50%;transform:translateX(-50%);top:calc(var(--top) + 1dvh);filter:drop-shadow(0 5px 10px #29044299)}
-#art-arm{width:min(24vw,14dvh);top:calc(var(--top) + min(51vw,30dvh));left:calc(50% + min(16vw,9dvh));transform-origin:50% 0;animation:swing 4s ease-in-out infinite alternate}
-@keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 #cover button:not(#register){position:absolute;z-index:2;background:transparent center/contain no-repeat;border-radius:50%;aspect-ratio:1}
 #start{left:50%;bottom:calc(3.5dvh + var(--safe));width:min(32vw,18dvh);transform:translateX(-50%);animation:halo 2s ease-in-out infinite alternate}
 @keyframes halo{to{filter:drop-shadow(0 0 14px #ff62fc) brightness(1.16)}}
@@ -122,8 +120,8 @@ dialog [method=dialog] button,#close{background:#c33391;min-width:130px}
 #catalog{left:3vw}#prefs{right:3vw}
 #register{position:absolute;bottom:calc(1dvh + var(--safe));right:9px;font-size:12px;background:#211038bf;border:1px solid #ffdcff88;padding:8px;border-radius:12px}
 .title header,.lobby #bell,.title #floorTitle,.title #aisle,.moving #floorTitle,.moving #machine{display:none}
-@media(min-aspect-ratio:1/1){.title #cover{background-position:center 65%}#art-logo{width:48dvh;left:28%;top:10dvh}#art-arm{left:35%;top:37dvh}#start{left:28%;width:23dvh;bottom:10dvh}}
-@media(prefers-reduced-motion:reduce){#art-arm,#start{animation:none}}
+@media(min-aspect-ratio:1/1){.title #cover{background-position:center 65%}#art-logo{width:48dvh;left:28%;top:10dvh}#start{left:28%;width:23dvh;bottom:10dvh}}
+@media(prefers-reduced-motion:reduce){#start{animation:none}}
 #aisle:not([hidden]){position:static;transform:none;pointer-events:none}
 #aisle span{position:fixed;transform:translate(-50%,-50%);border:1px solid #edbfff99;border-radius:6px;padding:2px;background:linear-gradient(#382255,#100c29);font-size:clamp(11px,min(3vw,1.8dvh),16px);line-height:1.24}
 #aisle small{display:block;font-size:.85em;color:#f3cffc;margin:0}
@@ -145,8 +143,25 @@ dialog [method=dialog] button,#close{background:#c33391;min-width:130px}
 @keyframes arrive{from{transform:translate(55vw,-12vh) scale(.25) rotate(20deg)}}
 @keyframes hoverBot{50%{transform:translate(-50%,-9px) rotate(-3deg)}}
 #notice{position:fixed;top:38%;left:50%;transform:translateX(-50%);z-index:6;padding:16px 22px;width:max-content;max-width:95vw;background:#170b39e6;border:1px solid #ffbbe9;box-shadow:0 0 20px #f835c5aa;border-radius:18px}
+#daily,body:not(.lobby) #book,body:not(.lobby) #home,#hint,#service:not(.arrived) #bot,#service.arrived form,#service.waiting form{display:none}
+header button:disabled{opacity:.4;pointer-events:none}
+#art-logo{animation:floatLogo 5s ease-in-out infinite}
+@keyframes floatLogo{50%{translate:0 1.4dvh}}
+.star{position:absolute;pointer-events:none;z-index:1;color:white;text-shadow:0 0 7px #fff,0 0 14px #ff61ff;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,70%,100%{opacity:0;transform:scale(.2)}85%{opacity:1;transform:scale(1.15) rotate(35deg)}}
+@media(prefers-reduced-motion:reduce){#art-logo,.star{animation:none}.star{display:none}}
+#autoCamera{accent-color:#ff47b6;width:22px;height:22px;vertical-align:middle}
+#options label{cursor:pointer}
+#balance{display:block;overflow:hidden;line-height:1.3em;height:1.3em}
+#balance span{display:block}
+#openBook{pointer-events:auto;float:right;margin:0 6px;background:#7b3bb9;padding:6px 12px;border-radius:10px}
+#service.waiting{margin:auto}
+#service h2{font-size:18px}
+#choices .ad{padding:14px;background:radial-gradient(ellipse at top,#9f419b,#290965);border-radius:16px}
+#choices .ad img{display:block;width:78px;margin:4px auto}
+#choices .ad small{color:white}
 </style>
-  <body class="lobby title"><header><button id="machine" aria-label="台選択" title="台選択"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 2 12l7 7M3 12h18"/></svg></button><button id="daily" aria-label="ミッション" title="ミッション"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 7 5 7m9-7h4q0 7-5 7m-4 2v6m-5 1h10"/></svg></button><button id="settings" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button><button id="mode" title="本番と練習の切替"><i>★</i><span id="balance"></span></button><button id="book" aria-label="図鑑" title="図鑑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#ae65b8" d="M12 6Q7 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1Z"/><path d="M12 6v14M5 9l4 1m6 0 4-1"/></svg><span id="entries"></span></button><button id="bell" aria-label="店員を呼ぶ"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 18h18l-3-5V9a6 6 0 0 0-12 0v4zM10 20q2 4 4 0M12 1v2"/></svg></button></header><div id="cover"><button class="hot" id="catalog" aria-label="図鑑"></button><button class="hot" id="prefs" aria-label="設定"></button><button id="start" disabled aria-label="スタート"></button><button id="register">アバター登録案内</button></div>
+  <body class="lobby title"><header><button id="home" aria-label="ホーム"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11 12 2l10 9h-3v10h-5v-7h-4v7H5V11Z"/></svg></button><button id="machine" aria-label="台選択" title="台選択"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 2 12l7 7M3 12h18"/></svg></button><button id="daily" aria-label="ミッション" title="ミッション"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 7 5 7m9-7h4q0 7-5 7m-4 2v6m-5 1h10"/></svg></button><button id="settings" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button><button id="mode" title="本番と練習の切替"><i>★</i><span id="balance"></span></button><button id="book" aria-label="図鑑" title="図鑑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#ae65b8" d="M12 6Q7 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1Z"/><path d="M12 6v14M5 9l4 1m6 0 4-1"/></svg><span id="entries"></span></button><button id="bell" aria-label="店員を呼ぶ"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 18h18l-3-5V9a6 6 0 0 0-12 0v4zM10 20q2 4 4 0M12 1v2"/></svg></button></header><div id="cover"><button class="hot" id="catalog" aria-label="図鑑"></button><button class="hot" id="prefs" aria-label="設定"></button><button id="start" disabled aria-label="スタート"></button><button id="register">アバター登録案内</button></div>
 <div id="notice" role="status" hidden></div>
 <dialog id="service">
 <svg id="bot" viewBox="0 0 160 188" aria-hidden="true">
@@ -168,10 +183,10 @@ dialog [method=dialog] button,#close{background:#c33391;min-width:130px}
 
   <div id="floorTitle">ゲームセンターを準備中…</div>
   <main>
-    <canvas></canvas><div id="collect" hidden role="status"><b></b><strong></strong><small></small><span></span><progress max="100"></progress></div>
+    <canvas></canvas><div id="collect" hidden role="status"><button id="openBook">図鑑</button><b></b><strong></strong><small></small><span></span><progress max="100"></progress></div>
   </main>
   <div id="aisle" hidden>
-    <span>すみれ<small></small></span><span>ミント<small></small></span><span>ピーチ<small></small></span>
+    <span><small></small></span><span><small></small></span><span><small></small></span>
   </div>
   <section>
     <div id="hint" role="status">準備中…</div>
@@ -180,6 +195,7 @@ dialog [method=dialog] button,#close{background:#c33391;min-width:130px}
       ><button disabled id="back" aria-label="奥へ"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 20H34M22 8L34 20 22 32" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </footer>
   </section>
+  <dialog id="noCoins"><h2>練習モードになります</h2><p>コインがなくなりました。ここからは無料で何度でも遊べます。</p><p>練習で獲得した景品は図鑑に登録されず、経験値も入りません。</p><form method="dialog"><button>わかった</button></form></dialog>
   <dialog id="options">
     <h2>設定</h2>
     <div id="mixer">
@@ -188,10 +204,10 @@ dialog [method=dialog] button,#close{background:#c33391;min-width:130px}
         <button id="fx"></button>
       </div>
 
-    <div class="playOptions">
-    <h3>カメラ</h3>
-    <button id="front">全体</button><button id="rear">背面</button><button id="minus" aria-label="縮小">−</button><button id="plus" aria-label="拡大">＋</button>
-    <small>スワイプで視点変更・ピンチで拡大縮小</small>
+    <h3>カメラ設定</h3>
+    <label><input id="autoCamera" type="checkbox" checked> オートカメラワーク</label>
+    <small>景品を掴むところを拡大して表示します</small>
+    <div class="playOptions" hidden>
     <h3>景品とアーム</h3>
         <select id="count" aria-label="景品数">
       <option>10体</option>
@@ -267,5 +283,5 @@ dialog [method=dialog] button,#close{background:#c33391;min-width:130px}
     <button id="flag">通報して非表示</button><button id="claim">権利者申告</button>
     <form method="dialog"><button>とじる</button></form>
   </dialog>
-  <script src="game.js?v=89ec3cbdfe1850ed"></script>
+  <script src="game.js?v=0e867ab679841f4c"></script>
 </html>
