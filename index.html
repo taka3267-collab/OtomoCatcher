@@ -109,15 +109,21 @@ dialog [method=dialog] button,#close{background:#c33391;min-width:130px}
 #fx{width:100%}
 @media(max-height:490px){body{--panel:76px}#floorTitle{top:4%;font-size:14px}#aisle:not([hidden]){bottom:2%}#aisle button{padding:3px}#aisle small{display:none}#hint{display:none}}
   #cover{display:none}
-.title #cover{display:block;position:fixed;inset:0;z-index:4;background:no-repeat center/contain #110624;box-shadow:inset 0 0 8vw #10052655}
-#cover:before{content:"";position:absolute;inset:0;background:inherit;background-size:cover;filter:blur(26px) brightness(.44);z-index:-2}
-#cover:after{content:"";position:absolute;inset:0;background:inherit;background-color:transparent;z-index:-1}
-#start{position:absolute;left:50%;top:50%;width:min(24vw,16dvh);aspect-ratio:1;border-radius:50%;transform:translate(-50%,calc(-50% + min(56.7vw,37.8dvh)));background:transparent;animation:halo 2s infinite}
-@keyframes halo{50%{box-shadow:0 0 22px #ff8eee,inset 0 0 16px #fff7}}
+.title #cover{display:block;position:fixed;inset:0;z-index:4;background:no-repeat center 58%/cover #110624;overflow:hidden;--top:max(10px,env(safe-area-inset-top));--sz:clamp(48px,min(16vw,9dvh),94px)}
+#cover img{position:absolute;pointer-events:none}
+#art-logo{z-index:1;width:min(87vw,52dvh);left:50%;transform:translateX(-50%);top:calc(var(--top) + 1dvh);filter:drop-shadow(0 5px 10px #29044299)}
+#art-arm{width:min(24vw,14dvh);top:calc(var(--top) + min(51vw,30dvh));left:calc(50% + min(16vw,9dvh));transform-origin:50% 0;animation:swing 4s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+#cover button:not(#register){position:absolute;z-index:2;background:transparent center/contain no-repeat;border-radius:50%;aspect-ratio:1}
+#start{left:50%;bottom:calc(3.5dvh + var(--safe));width:min(32vw,18dvh);transform:translateX(-50%);animation:halo 2s ease-in-out infinite alternate}
+@keyframes halo{to{filter:drop-shadow(0 0 14px #ff62fc) brightness(1.16)}}
+#cover button:active{scale:.94}
+#cover .hot{width:var(--sz);top:var(--top)}
+#catalog{left:3vw}#prefs{right:3vw}
 #register{position:absolute;bottom:calc(1dvh + var(--safe));right:9px;font-size:12px;background:#211038bf;border:1px solid #ffdcff88;padding:8px;border-radius:12px}
 .title header,.lobby #bell,.title #floorTitle,.title #aisle,.moving #floorTitle,.moving #machine{display:none}
-#cover .hot{position:absolute;top:50%;width:min(17vw,11.3dvh);aspect-ratio:1;background:none;transform:translate(-50%,calc(-50% - min(66vw,44dvh)))}
-#catalog{left:calc(50% - min(41vw,27.33dvh))}#prefs{left:calc(50% + min(41vw,27.33dvh))}
+@media(min-aspect-ratio:1/1){.title #cover{background-position:center 65%}#art-logo{width:48dvh;left:28%;top:10dvh}#art-arm{left:35%;top:37dvh}#start{left:28%;width:23dvh;bottom:10dvh}}
+@media(prefers-reduced-motion:reduce){#art-arm,#start{animation:none}}
 #aisle:not([hidden]){position:static;transform:none;pointer-events:none}
 #aisle span{position:fixed;transform:translate(-50%,-50%);border:1px solid #edbfff99;border-radius:6px;padding:2px;background:linear-gradient(#382255,#100c29);font-size:clamp(11px,min(3vw,1.8dvh),16px);line-height:1.24}
 #aisle small{display:block;font-size:.85em;color:#f3cffc;margin:0}
@@ -261,5 +267,5 @@ dialog [method=dialog] button,#close{background:#c33391;min-width:130px}
     <button id="flag">通報して非表示</button><button id="claim">権利者申告</button>
     <form method="dialog"><button>とじる</button></form>
   </dialog>
-  <script src="game.js?v=eeb476867dc666bb"></script>
+  <script src="game.js?v=89ec3cbdfe1850ed"></script>
 </html>
