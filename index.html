@@ -207,18 +207,12 @@ dialog a{color:#93efff}#supportID{user-select:text;-webkit-user-select:text;font
 #plans td,#plans th{padding:7px 2px;background:#ffffff0e;text-align:center}
 #plans tr>:last-child{color:#ffe49c;background:#ffa73826;font-weight:800}
 #adPrivacy[hidden]{display:none}
-#travel{background:none;border:0;padding:0;bottom:calc(4dvh + var(--safe))}
-#travel button{position:relative;margin:0 1.4vw;width:clamp(72px,20vw,108px);background:none;border:none;color:white;font-weight:bold;font-size:clamp(11px,2dvh,15px);padding:0;text-shadow:0 2px 3px #170c36}
-#travel svg{display:block;height:clamp(42px,11dvh,94px);margin:0 auto 5px;filter:drop-shadow(0 4px 6px #080224)}
 #travel [aria-current=true] svg{filter:drop-shadow(0 0 7px #ff83ef)}
-#travel .lock{position:absolute;top:0;right:4%;width:26px;height:26px}
-@media(max-aspect-ratio:1/1){#travel{bottom:calc(6dvh + var(--safe))}}
 @media(max-height:510px){.lobby header{display:flex}#floorTitle{display:none}}
 @media(max-width:380px){#mode{padding:0 5px;gap:3px;font-size:13px}.lobby #book{padding:0 4px}}
 
 #adView video[hidden]{display:none}
 #balance{white-space:nowrap}
-@media(max-height:510px){#travel svg{height:9dvh}#travel{bottom:1dvh}#travel button{font-size:10px}}
 #coinMenu{width:min(75vw,370px);max-width:100%;margin:auto}
 #coinMenu h2{margin:0 0 18px;color:#ffedb4}
 #coinMenu h3{margin:0 0 6px;font-size:17px}
@@ -230,7 +224,6 @@ dialog a{color:#93efff}#supportID{user-select:text;-webkit-user-select:text;font
 #coinHelp small{font-size:12px;line-height:1.7;text-align:left}
 #qualityNote{font-size:12px;color:#f0d9ff}
 #quality{min-width:112px;margin-left:12px}
-#travel button:first-child{width:auto;min-width:clamp(72px,20vw,108px)}
 #mode .helperFace,#mode.training i{display:none}
 #mode.training .helperFace{display:block;width:32px;flex:none;filter:drop-shadow(0 0 4px #55daff88)}
 #mode.training{width:144px;flex:none;justify-content:center;padding:0 6px;gap:5px;font-size:16px}
@@ -242,19 +235,23 @@ dialog a{color:#93efff}#supportID{user-select:text;-webkit-user-select:text;font
 #choices.requests button{display:flex;align-items:center;text-align:left;gap:12px;background:linear-gradient(115deg,#593f8e,#382961);padding:7px 12px;font-size:clamp(13px,3.6vw,16px);line-height:1.45;border:1px solid #cfaaff66}
 #choices.requests svg{width:clamp(40px,7dvh,54px);flex:none;filter:drop-shadow(0 2px 3px #190b40)}
 #choices.requests button:after{content:"";width:7px;height:7px;border:solid #f7dcff;border-width:2px 2px 0 0;transform:rotate(45deg);margin-left:auto;flex:none}
-#travel:not([hidden]){width:min(96vw,540px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
 .title #travel:not([hidden]),.moving #travel:not([hidden]){display:none}
-#travel button,#travel button:first-child{width:100%;min-width:0;margin:0}
-#travel button>svg:not(.lock){max-width:80%;margin-bottom:1px}
-#travel .stageLogo{width:94%;max-width:154px;margin:auto;filter:drop-shadow(0 3px 3px #090020)}
-#travel .lock{right:14%}
 body.inspecting header button:not(#home){display:none}
 #cover #premium{border-radius:10px;height:42px;top:calc(var(--top) + 2px)}
 #viewer{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center}
 #viewer button{font:32px/1 system-ui;padding:0 0 5px;height:44px;margin:0;border-radius:50%}
 #preview{width:100%;height:auto;aspect-ratio:1;background:radial-gradient(ellipse,#b184ff61,transparent 69%)}
 #grid button img{aspect-ratio:1;object-fit:contain}
-@media(max-height:540px){#travel .stageLogo{width:90px}#travel button>svg:not(.lock){height:8dvh}#travel{bottom:1dvh}}
+#travel:not([hidden]){display:grid;width:min(82vw,344px);gap:5px;padding:0;background:none;border:none;bottom:calc(2.5dvh + var(--safe));--row:min(6.9dvh,56px)}
+#travel button,#travel button:first-child{display:grid;grid-template-columns:var(--row) 1fr var(--row);align-items:center;background:linear-gradient(110deg,#372151f5,#1d1237f5);border:1px solid #c49afb80;border-radius:14px;width:100%;min-width:0;height:var(--row);margin:0;padding:0 6px;justify-items:center}
+#travel button[aria-current=true]{background:linear-gradient(110deg,#651f77,#52248a);border-color:#ffdf9f;box-shadow:0 0 10px #ff77d84d}
+#travel button[aria-current=true]::after{content:"✓";color:#ffecaf;font:bold 20px system-ui}
+#travel svg{height:calc(var(--row)*.82)}
+#travel .lock{height:calc(var(--row)*.54);grid-column:3;grid-row:1}
+#travel .stageLogo{grid-row:1;grid-column:2;width:100%;height:calc(var(--row)*.86);object-fit:contain}
+@media(max-aspect-ratio:3/4){#travel:not([hidden]){bottom:calc(5dvh + var(--safe));gap:8px}}
+@media(max-height:540px){#travel:not([hidden]){width:34vw;gap:3px;--row:clamp(30px,9dvh,44px);bottom:calc(1dvh + var(--safe))}}
+.title #travel:not([hidden]),.moving #travel:not([hidden]){display:none}
 </style>
   <body class="lobby title"><header><button id="home" aria-label="ホーム"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11 12 2l10 9h-3v10h-5v-7h-4v7H5V11Z"/></svg></button><button id="machine" aria-label="台選択" title="台選択"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 2 12l7 7M3 12h18"/></svg></button><button id="daily" aria-label="ミッション" title="ミッション"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 7 5 7m9-7h4q0 7-5 7m-4 2v6m-5 1h10"/></svg></button><button id="settings" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button><button id="mode" title="本番と練習の切替"><i>★</i><svg class="helperFace" aria-hidden="true" viewBox="0 0 40 30">
 <path fill="#61f4ff" stroke="white" d="M5 12Q3 -5 14 5H26Q37 -5 35 12Z"/>
@@ -433,5 +430,5 @@ body.inspecting header button:not(#home){display:none}
     <p id="bio"></p>
     <form method="dialog"><button>とじる</button></form>
   </dialog>
-  <script src="game.js?v=e64c9065af82c5b2"></script>
+  <script src="game.js?v=d081cf599f09186f"></script>
 </html>
