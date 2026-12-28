@@ -108,14 +108,64 @@ dialog [method=dialog] button,#close{background:#c33391;min-width:130px}
 #volume{width:100%;height:32px;touch-action:none;accent-color:#ff76c9}
 #fx{width:100%}
 @media(max-height:490px){body{--panel:76px}#floorTitle{top:4%;font-size:14px}#aisle:not([hidden]){bottom:2%}#aisle button{padding:3px}#aisle small{display:none}#hint{display:none}}
-  </style>
-  <body class="lobby"><header><button id="machine" aria-label="台選択" title="台選択"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 2 12l7 7M3 12h18"/></svg></button><button id="daily" aria-label="ミッション" title="ミッション"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 7 5 7m9-7h4q0 7-5 7m-4 2v6m-5 1h10"/></svg></button><button id="settings" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button><button id="mode" title="本番と練習の切替"><i>★</i><span id="balance"></span></button><button id="book" aria-label="図鑑" title="図鑑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#ae65b8" d="M12 6Q7 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1Z"/><path d="M12 6v14M5 9l4 1m6 0 4-1"/></svg><span id="entries"></span></button></header>
+  #cover{display:none}
+.title #cover{display:block;position:fixed;inset:0;z-index:4;background:no-repeat center/contain #110624;box-shadow:inset 0 0 8vw #10052655}
+#cover:before{content:"";position:absolute;inset:0;background:inherit;background-size:cover;filter:blur(26px) brightness(.44);z-index:-2}
+#cover:after{content:"";position:absolute;inset:0;background:inherit;background-color:transparent;z-index:-1}
+#start{position:absolute;left:50%;top:50%;width:min(24vw,16dvh);aspect-ratio:1;border-radius:50%;transform:translate(-50%,calc(-50% + min(56.7vw,37.8dvh)));background:transparent;animation:halo 2s infinite}
+@keyframes halo{50%{box-shadow:0 0 22px #ff8eee,inset 0 0 16px #fff7}}
+#register{position:absolute;bottom:calc(1dvh + var(--safe));right:9px;font-size:12px;background:#211038bf;border:1px solid #ffdcff88;padding:8px;border-radius:12px}
+.title header,.lobby #bell,.title #floorTitle,.title #aisle,.moving #floorTitle,.moving #machine{display:none}
+#cover .hot{position:absolute;top:50%;width:min(17vw,11.3dvh);aspect-ratio:1;background:none;transform:translate(-50%,calc(-50% - min(66vw,44dvh)))}
+#catalog{left:calc(50% - min(41vw,27.33dvh))}#prefs{left:calc(50% + min(41vw,27.33dvh))}
+#aisle:not([hidden]){position:static;transform:none;pointer-events:none}
+#aisle span{position:fixed;transform:translate(-50%,-50%);border:1px solid #edbfff99;border-radius:6px;padding:2px;background:linear-gradient(#382255,#100c29);font-size:clamp(11px,min(3vw,1.8dvh),16px);line-height:1.24}
+#aisle small{display:block;font-size:.85em;color:#f3cffc;margin:0}
+#floorTitle{top:calc(2.5dvh + env(safe-area-inset-top));font-size:clamp(14px,2.6dvh,20px)}
+@media(max-width:680px){#floorTitle{top:calc(68px + env(safe-area-inset-top))}}
+@media(max-height:510px) and (max-width:680px){.lobby header{display:none}#floorTitle{top:2px}}
+.moving main{bottom:calc((var(--panel) + var(--safe) - 15px)*var(--travel))}
+.moving section{transform:translateY(calc(110% - 110% * var(--travel)));pointer-events:none}
+.moving header{pointer-events:none;visibility:hidden}
+#bell{color:#ffdb82}
+@media(max-width:365px){header{gap:3px;left:5px;right:5px}header button{width:35px}}
+#service{background:linear-gradient(155deg,#342454eb,#0f153bed);margin:auto auto 8dvh;overflow:visible}
+#service::backdrop{background:#0a052557;backdrop-filter:none}
+#service button{display:block;width:100%;margin:8px 0}
+#choices{max-height:30dvh;overflow:auto}
+#choices img{width:34px;vertical-align:middle;margin-right:8px}
+#bot{width:min(150px,22dvh);position:absolute;left:50%;bottom:100%;transform:translateX(-50%);filter:drop-shadow(0 6px 10px #47faff80)}
+#service[open] #bot{animation:arrive .65s ease-out,hoverBot 2.5s .65s ease-in-out infinite}
+@keyframes arrive{from{transform:translate(55vw,-12vh) scale(.25) rotate(20deg)}}
+@keyframes hoverBot{50%{transform:translate(-50%,-9px) rotate(-3deg)}}
+#notice{position:fixed;top:38%;left:50%;transform:translateX(-50%);z-index:6;padding:16px 22px;width:max-content;max-width:95vw;background:#170b39e6;border:1px solid #ffbbe9;box-shadow:0 0 20px #f835c5aa;border-radius:18px}
+</style>
+  <body class="lobby title"><header><button id="machine" aria-label="台選択" title="台選択"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 2 12l7 7M3 12h18"/></svg></button><button id="daily" aria-label="ミッション" title="ミッション"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 7 5 7m9-7h4q0 7-5 7m-4 2v6m-5 1h10"/></svg></button><button id="settings" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button><button id="mode" title="本番と練習の切替"><i>★</i><span id="balance"></span></button><button id="book" aria-label="図鑑" title="図鑑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#ae65b8" d="M12 6Q7 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1Z"/><path d="M12 6v14M5 9l4 1m6 0 4-1"/></svg><span id="entries"></span></button><button id="bell" aria-label="店員を呼ぶ"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 18h18l-3-5V9a6 6 0 0 0-12 0v4zM10 20q2 4 4 0M12 1v2"/></svg></button></header><div id="cover"><button class="hot" id="catalog" aria-label="図鑑"></button><button class="hot" id="prefs" aria-label="設定"></button><button id="start" disabled aria-label="スタート"></button><button id="register">アバター登録案内</button></div>
+<div id="notice" role="status" hidden></div>
+<dialog id="service">
+<svg id="bot" viewBox="0 0 160 188" aria-hidden="true">
+<defs><radialGradient id="pearl" cx=".35" cy=".26" r=".8"><stop stop-color="white"/><stop offset=".6" stop-color="#e5efff"/><stop offset="1" stop-color="#878ac7"/></radialGradient></defs>
+<path fill="#50efff" stroke="white" stroke-width="4" d="M24 42Q22 -13 57 27H103Q138 -13 136 42Z"/>
+<g fill="url(#pearl)" stroke="#b4c2ef" stroke-width="2">
+<rect x="35" y="82" width="90" height="78" rx="33"/>
+<rect x="10" y="20" width="140" height="84" rx="36"/>
+<rect x="5" y="99" width="28" height="49" rx="14" transform="rotate(20 19 116)"/>
+<rect x="127" y="96" width="28" height="49" rx="14" transform="rotate(-35 141 120)"/>
+</g>
+<rect x="16" y="26" width="128" height="72" rx="31" fill="#091730"/>
+<path d="M31 48Q39 28 94 36" stroke="#627997" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g fill="none" stroke="#52eaff" stroke-width="5"><circle cx="51" cy="61" r="12"/><circle cx="109" cy="61" r="12"/><path d="M73 76Q80 83 87 76M59 154H101"/></g>
+<path fill="#ff62b2" d="M80 140L67 126C60 114 75 109 80 118C85 109 100 114 93 126Z"/>
+<ellipse fill="#80faff" opacity=".48" cx="80" cy="177" rx="35" ry="4"/></svg>
+<h2>お手伝いしましょうか？</h2>
+<div id="choices"></div><form method="dialog"><button>とじる</button></form></dialog>
+
   <div id="floorTitle">ゲームセンターを準備中…</div>
   <main>
     <canvas></canvas><div id="collect" hidden role="status"><b></b><strong></strong><small></small><span></span><progress max="100"></progress></div>
   </main>
   <div id="aisle" hidden>
-    <button>すみれ<small></small></button><button>ミント<small></small></button><button>ピーチ<small></small></button>
+    <span>すみれ<small></small></span><span>ミント<small></small></span><span>ピーチ<small></small></span>
   </div>
   <section>
     <div id="hint" role="status">準備中…</div>
@@ -211,5 +261,5 @@ dialog [method=dialog] button,#close{background:#c33391;min-width:130px}
     <button id="flag">通報して非表示</button><button id="claim">権利者申告</button>
     <form method="dialog"><button>とじる</button></form>
   </dialog>
-  <script src="game.js?v=f68f9263d9237589"></script>
+  <script src="game.js?v=eeb476867dc666bb"></script>
 </html>
