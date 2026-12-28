@@ -252,8 +252,20 @@ body.inspecting header button:not(#home){display:none}
 @media(max-aspect-ratio:3/4){#travel:not([hidden]){bottom:calc(5dvh + var(--safe));gap:8px}}
 @media(max-height:540px){#travel:not([hidden]){width:34vw;gap:3px;--row:clamp(30px,9dvh,44px);bottom:calc(1dvh + var(--safe))}}
 .title #travel:not([hidden]),.moving #travel:not([hidden]){display:none}
+#mode .stack,.stack{position:relative;display:block;margin:5px auto;font-size:min(5.2vw,22px);line-height:1;overflow:visible}
+#mode .stack i,.stack i{display:grid;place-items:center;position:absolute;width:1em;height:1em;font:inherit;background:linear-gradient(135deg,#fff08a,#ff981a);border:1px solid #ffe471;color:#c0760b;border-radius:50%;text-shadow:none;box-shadow:0 1px 3px #50260077}
+#mode .stack i::before,.stack i::before{content:"★";font-size:.63em}
+#giftBtn{position:fixed;right:12px;top:calc(63px + env(safe-area-inset-top));z-index:4;border-radius:14px;padding:9px;background:#582b89;font-size:21px}
+body:not(.lobby) #giftBtn,.title #giftBtn,.inspecting #giftBtn,#giftBtn[hidden],#refill[hidden]{display:none}
+#refill{position:fixed;z-index:4;top:36%;left:50%;transform:translateX(-50%);width:max-content;text-align:center;padding:18px;background:#2e154ded;border:1px solid #ffbfea;border-radius:22px}
+#refill strong{color:#ffda72;font-size:26px}
+#remain{font-variant-numeric:tabular-nums}
 </style>
-  <body class="lobby title"><header><button id="home" aria-label="ホーム"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11 12 2l10 9h-3v10h-5v-7h-4v7H5V11Z"/></svg></button><button id="machine" aria-label="台選択" title="台選択"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 2 12l7 7M3 12h18"/></svg></button><button id="daily" aria-label="ミッション" title="ミッション"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 7 5 7m9-7h4q0 7-5 7m-4 2v6m-5 1h10"/></svg></button><button id="settings" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button><button id="mode" title="本番と練習の切替"><i>★</i><svg class="helperFace" aria-hidden="true" viewBox="0 0 40 30">
+  <body class="lobby title">
+<button id="giftBtn" hidden aria-label="プレゼントボックス">🎁</button>
+<dialog id="giftBox"><h2>プレゼントボックス</h2><p id="giftText"></p><div id="giftCoins"></div><button id="claim">受け取る</button><form method="dialog"><button>あとで</button></form></dialog>
+<dialog id="assist"><p>店員さんに景品の置き直しやアームの変更をお願いする？</p><form method="dialog"><button>今はいい</button><button type="button" id="askHelp">店員さんを呼ぶ</button></form></dialog>
+<div id="refill" hidden><strong>ぜんとり！</strong><div id="allCoins"></div>補充されるのをまってね　<time id="remain"></time></div><header><button id="home" aria-label="ホーム"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11 12 2l10 9h-3v10h-5v-7h-4v7H5V11Z"/></svg></button><button id="machine" aria-label="台選択" title="台選択"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 2 12l7 7M3 12h18"/></svg></button><button id="daily" aria-label="ミッション" title="ミッション"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 7 5 7m9-7h4q0 7-5 7m-4 2v6m-5 1h10"/></svg></button><button id="settings" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button><button id="mode" title="本番と練習の切替"><svg class="helperFace" aria-hidden="true" viewBox="0 0 40 30">
 <path fill="#61f4ff" stroke="white" d="M5 12Q3 -5 14 5H26Q37 -5 35 12Z"/>
 <rect x="1" y="4" width="38" height="25" rx="11" fill="#e8f1ff"/>
 <rect x="3" y="6" width="34" height="21" rx="9" fill="#101936"/>
@@ -308,7 +320,7 @@ body.inspecting header button:not(#home){display:none}
 
   <div id="floorTitle">準備中…</div>
   <main>
-    <canvas></canvas><div id="collect" hidden role="status"><button id="openBook">図鑑</button><b></b><strong></strong><small></small><span></span><progress max="100"></progress></div>
+    <canvas></canvas><div id="collect" hidden role="status"><button id="openBook" aria-label="図鑑を開く">📖</button><b></b><strong></strong><div id="wonCoins"></div><small></small><span></span><progress max="100"></progress></div>
   </main>
   <div id="aisle" hidden>
     <span><small></small></span><span><small></small></span><span><small></small></span>
@@ -330,7 +342,7 @@ body.inspecting header button:not(#home){display:none}
       <p id="adError" role="status"></p><button id="paid" hidden>練習モードを終了</button>
       <details id="coinHelp"><summary>コインの増やし方は？</summary>
       <small><span id="loginReward"></span><br><span id="streak"></span></small>
-      <small>GETごとに ＋1枚　当日初GET ＋2枚<br>新しい種類 ＋2枚　レベルアップ ＋5枚</small>
+      <small>GETごとに ＋1枚　当日初GET ＋2枚<br>新しい種類 ＋2枚　レベルアップでギフトに5枚<br>ぜんとりで3〜10枚（全景品を本番で獲得）</small>
       <small id="videoInfo"></small>
       </details>
       <button id="closeWallet">閉じる</button>
@@ -345,7 +357,7 @@ body.inspecting header button:not(#home){display:none}
   </dialog>
   <dialog id="options">
     <h2 tabindex="-1" autofocus>設定</h2>
-    <label for="quality">画質</label> <select id="quality"><option value="auto">自動</option><option value="high">高</option><option value="medium">中</option><option value="low">小</option></select>
+    <label for="quality">画質</label> <select id="quality"><option value="auto">自動</option><option value="high">高</option><option value="medium">中</option><option value="low">低</option></select>
     <p id="qualityNote"></p>
     <div id="mixer">
         <label for="volume">BGM 音量 <output id="percent" for="volume"></output></label>
@@ -430,5 +442,5 @@ body.inspecting header button:not(#home){display:none}
     <p id="bio"></p>
     <form method="dialog"><button>とじる</button></form>
   </dialog>
-  <script src="game.js?v=d081cf599f09186f"></script>
+  <script src="game.js?v=4edc113647118402"></script>
 </html>
