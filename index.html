@@ -67,6 +67,10 @@
       margin-top: 12px;
       font-size: 12px;
     }
+    #machine{background:#6427b3;color:white;font-size:13px}
+    #machine:has(option[value="1"]:checked){background:#007477}
+    #machine:has(option[value="2"]:checked){background:#b42160}
+    @media(max-width:365px){nav button,nav select{padding:6px 4px;font-size:11px}}
     #stat {
       font: 12px monospace;
     }
@@ -192,13 +196,18 @@
     <button id="book">図鑑 0/11</button>
   </header>
   <nav>
-    <select id="count">
+    <select id="machine" aria-label="筐体を選ぶ">
+      <option value="0">① すみれ</option>
+      <option value="1">② ミント</option>
+      <option value="2">③ ピーチ</option>
+    </select>
+    <select id="count" aria-label="景品数">
       <option>10体</option>
       <option>20体</option>
       <option selected>30体</option>
       <option>40体</option>
       <option >60体</option></select
-    ><span id="stat">計測中</span><button id="front">全体</button
+    ><span id="stat" hidden>計測中</span><button id="front">全体</button
     ><button id="reset">並べ直す</button>
   </nav>
   <main>
@@ -288,5 +297,5 @@
     <button id="flag">通報して非表示</button><button id="claim">権利者申告</button>
     <form method="dialog"><button>とじる</button></form>
   </dialog>
-  <script src="game.js?v=8354141c49c61468"></script>
+  <script src="game.js?v=8e31586cbc7224bc"></script>
 </html>
