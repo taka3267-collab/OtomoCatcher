@@ -330,6 +330,17 @@ body:not(.lobby) #giftBtn,.title #giftBtn,.inspecting #giftBtn,#giftBtn[hidden],
 .passGrid strong{font-size:1.15em}
 .passGrid em{background:#a72e60;color:white;border-radius:14px;padding:1px 4px;font-style:normal}
 .passSum{color:#ffe7a5;font-size:14px;text-align:center;font-weight:bold}
+#photoDoor>button{float:right;padding:4px 12px}
+#photoDoor div{display:grid;grid-template-columns:1fr 1fr;gap:10px;clear:both}
+#photoDoor div button{padding:20px 2px;font-size:clamp(13px,4vw,17px);border:1px solid #ffd4fd;border-radius:18px;background:linear-gradient(160deg,#ad60d7,#842467)}
+#photoDoor div button+button{background:linear-gradient(160deg,#4b9cca,#47339d)}
+#photoDoor span{display:block;font-size:40px;margin-bottom:9px}
+#studio button.toolIcon{font:700 22px/1 system-ui;padding:0;width:min(12vw,48px);height:42px;vertical-align:middle}
+#studio button[data-do=remove]{background:#a53863}
+#studio #shoot{width:min(22vw,92px)}
+#browsePhotos,#postPhoto{background:linear-gradient(#ce4aaf,#78288d);margin-bottom:10px}
+#localGrid img{aspect-ratio:1}
+#service.arrived #choices div{line-height:1.8;text-align:center}
 </style>
   <body class="lobby title">
 
@@ -340,7 +351,7 @@ body:not(.lobby) #giftBtn,.title #giftBtn,.inspecting #giftBtn,#giftBtn[hidden],
 <rect x="1" y="4" width="38" height="25" rx="11" fill="#e8f1ff"/>
 <rect x="3" y="6" width="34" height="21" rx="9" fill="#101936"/>
 <g stroke="#64f7ff" stroke-width="1.8" fill="none"><circle cx="12" cy="16" r="3.4"/><circle cx="28" cy="16" r="3.4"/><path d="M18 20q2 3 4 0"/></g></svg><span id="balance"></span></button><button id="book" aria-label="図鑑" title="図鑑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#ae65b8" d="M12 6Q7 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1Z"/><path d="M12 6v14M5 9l4 1m6 0 4-1"/></svg><span id="entries"></span></button><button id="bell" aria-label="店員を呼ぶ"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 18h18l-3-5V9a6 6 0 0 0-12 0v4zM10 20q2 4 4 0M12 1v2"/></svg></button><button id="giftBtn" disabled aria-label="プレゼントボックス">🎁</button></header><div hidden role="status" id="levelRibbon"><div><strong>レベルアップ！</strong><b></b><small>報酬は右上のプレゼントボックスへ</small></div></div><div id="cover"><button id="premium"><i class="ticket" aria-hidden="true">★</i><span>プレミアムパス<small id="passNote">毎日コイン ＋5枚</small></span>›</button><button class="hot" id="catalog" aria-label="メニュー"><svg viewBox="0 0 24 24" stroke="white" stroke-width="2.4" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button><span id="version">v1.0.1</span><button class="shortcut" data-shop aria-label="ショップ"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffcb70" d="M10 25h44v30H10z"/><path fill="#78355f" d="M17 33h13v22H17zm18 0h13v13H35z"/><path fill="#fff4cb" d="M12 9h40l8 14a7 7 0 0 1-14 0 7 7 0 0 1-14 0 7 7 0 0 1-14 0 7 7 0 0 1-14 0z"/><path fill="#ff598d" d="M12 9h9l-3 14a7 7 0 0 1-14 0zm20 0h11l3 14a7 7 0 0 1-14 0z"/></svg>ショップ</button>
-<button class="shortcut" data-studio aria-label="フォトスタジオ"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#f9f1ff" d="M5 23q0-6 6-6h10l5-8h13l5 8h9q6 0 6 6v24q0 6-6 6H11q-6 0-6-6z"/><circle cx="32" cy="34" r="15" fill="#6550ba"/><circle cx="32" cy="34" r="10" fill="#68e6ff"/><circle cx="28" cy="30" r="4" fill="white"/><path fill="#ffdc63" d="m52 0 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></svg>スタジオ</button>
+<button class="shortcut" data-studio aria-label="写真スタジオとアルバム"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#f9f1ff" d="M5 23q0-6 6-6h10l5-8h13l5 8h9q6 0 6 6v24q0 6-6 6H11q-6 0-6-6z"/><circle cx="32" cy="34" r="15" fill="#6550ba"/><circle cx="32" cy="34" r="10" fill="#68e6ff"/><circle cx="28" cy="30" r="4" fill="white"/><path fill="#ffdc63" d="m52 0 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></svg>スタジオ</button>
 <button id="start" disabled aria-label="スタート"></button><button id="register">アバター登録案内</button></div>
 <dialog id="exitAsk"><h2>戻りますか？</h2><p>途中のプレイは終了します。</p><form method="dialog"><button>キャンセル</button><button id="leaveNow">OK</button></form></dialog><dialog id="homeAsk"><h2>タイトル画面にもどりますか？</h2><form method="dialog"><button>キャンセル</button><button id="yesHome">OK</button></form></dialog>
 <dialog id="menu" class="sheet"><h2>メニュー</h2><div><button data-studio>📷 スタジオ</button><button data-shop>🛍 ショップ</button></div>
@@ -520,5 +531,5 @@ body:not(.lobby) #giftBtn,.title #giftBtn,.inspecting #giftBtn,#giftBtn[hidden],
     <p id="bio"></p>
     <form method="dialog"><button>とじる</button></form>
   </dialog>
-  <script src="game.js?v=98117ba72e22fde8"></script>
+  <script src="game.js?v=3dcd571f04b72310"></script>
 </html>
