@@ -80,7 +80,7 @@ header svg{width:22px;filter:drop-shadow(0 0 4px #dc62ff)}
 #daily{color:#ffdb7d;position:relative}
 #daily.done:after{content:"✓";position:absolute;bottom:-3px;right:-3px;background:#70ffdc;color:#152133;border-radius:100%;width:15px;font-size:11px}
 #mode{margin-left:auto;display:flex;width:auto;gap:7px;padding:0 12px 0 7px;font-size:17px}
-#mode i{font:900 15px/22px system-ui;width:24px;height:24px;background:linear-gradient(135deg,#fff08a,#ff981a);border:1px solid #ffe471;color:#c0760b;border-radius:50%;box-shadow:0 0 9px #ffb02688}
+#mode i,#shop .money{display:inline-block;text-align:center;vertical-align:middle;font:900 15px/22px system-ui;width:24px;height:24px;background:linear-gradient(135deg,#fff08a,#ff981a);border:1px solid #ffe471;color:#c0760b;border-radius:50%;box-shadow:0 0 9px #ffb02688}
 #book{width:48px;height:48px;padding:3px;color:#ffcff7;font-size:10px}
 #floorTitle{position:fixed;top:calc(min(11dvh,45px) + env(safe-area-inset-top));z-index:1;width:100%;letter-spacing:2px;text-shadow:0 2px 4px #100620,0 0 18px #fa60ec;font-size:clamp(16px,2.8vh,24px);pointer-events:none}
 #aisle:not([hidden]){display:flex;position:fixed;bottom:calc(6dvh + var(--safe));left:50%;transform:translateX(-50%);gap:2%;width:min(96vw,129dvh);justify-content:center}
@@ -281,6 +281,14 @@ body:not(.lobby) #giftBtn,.title #giftBtn,.inspecting #giftBtn,#giftBtn[hidden],
 #goods .chosen{outline:2px solid gold}
 #shelf p{grid-column:1/-1}
 #inventory>button{position:sticky;top:0;z-index:1}
+#community,#publishPhoto,#flagPhoto,#picture{max-height:90dvh;overflow:auto;touch-action:pan-y;overscroll-behavior:contain}
+#community{width:min(96vw,680px);padding:14px}
+#community h2{font-size:clamp(17px,5vw,23px)}
+#photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}
+#photos article{padding:8px;background:#10092e99;border-radius:18px;font-size:13px}
+#photos img,#publishPhoto img,#shot{display:block;width:100%;max-width:55dvh;height:auto;margin:0 auto 8px;border-radius:13px}
+#photos button{margin:2px;font-size:13px}
+#community button:disabled,#postPhoto,#sendPhoto,#browsePhotos{background:linear-gradient(#e764c5,#9b297b)}
 #picture img{-webkit-touch-callout:default;user-select:auto}
 #studio button:disabled,#shop button:disabled,#inventory button:disabled{opacity:.5}
 #cover button.shortcut:not(#register){
@@ -297,6 +305,12 @@ body:not(.lobby) #giftBtn,.title #giftBtn,.inspecting #giftBtn,#giftBtn[hidden],
 #cover button.shortcut[data-studio]:not(#register){left:calc(50% + var(--edge) - min(10vw,6dvh));--glow:#87efff;background:linear-gradient(155deg,#fff5,transparent 45%),linear-gradient(#435cbb,#300d5d)}
 #cover .shortcut svg{width:60%;min-height:0;filter:drop-shadow(0 2px 2px #260b46)}
 .bannerVisible #cover button.shortcut:not(#register){bottom:calc(66px + var(--safe))}
+#shop .money{width:1.45em;height:1.45em;line-height:1.32em;font-size:inherit}
+#goods h3{grid-column:1/-1}
+#goods img.wallArt,#shelf img.wallArt{width:80%;border-radius:8px;margin:4px auto}
+#rotatePanel{padding:6px;border-radius:15px;background:#180e32}
+#rotatePanel input{width:65%;vertical-align:middle;accent-color:#ff93d9;touch-action:none}
+#rotatePanel label:not([hidden]){display:block}
 </style>
   <body class="lobby title">
 
@@ -422,7 +436,7 @@ body:not(.lobby) #giftBtn,.title #giftBtn,.inspecting #giftBtn,#giftBtn[hidden],
     ><span id="stat" hidden>計測中</span><button id="reset">並べ直す</button>
   <div id="controls" style="display:flex;gap:8px;align-items:center;margin-top:5px">
     <select id="part" aria-label="アームの種類">
-      <option value="mini">小型・2本爪</option>
+      <option value="mini">小型・2本爪</option><option value="miniTriple">小型・3本爪</option>
       <option value="standard">標準・2本爪</option>
       <option value="triple">3本爪</option>
       <option value="slim">細爪</option>
@@ -486,5 +500,5 @@ body:not(.lobby) #giftBtn,.title #giftBtn,.inspecting #giftBtn,#giftBtn[hidden],
     <p id="bio"></p>
     <form method="dialog"><button>とじる</button></form>
   </dialog>
-  <script src="game.js?v=6a22534282c71efd"></script>
+  <script src="game.js?v=7a2a712f1d11ea55"></script>
 </html>
